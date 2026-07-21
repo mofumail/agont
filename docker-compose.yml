@@ -1,0 +1,18 @@
+# Local Qdrant vector store for docagent.
+#   docker compose up -d      # start
+#   docker compose down       # stop (keeps data in the named volume)
+#   docker compose down -v    # stop and wipe the index
+#
+# Dashboard: http://localhost:6333/dashboard
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: docagent-qdrant
+    ports:
+      - "6333:6333" # REST API + dashboard
+      - "6334:6334" # gRPC (unused here; handy if you swap in the official client)
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+volumes:
+  qdrant_data:
